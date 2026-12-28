@@ -1,0 +1,12 @@
+{
+  "name": "kangaroo-quest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline iPad practice app for Math Kangaroo, grades 1-2",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python3 -m http.server 8080 --bind 0.0.0.0",
+    "icons": "python3 tools/make-icons.py"
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question Gallery</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>main{max-width:1000px} .meta{font:13px ui-monospace,monospace;color:#6e6b8c;margin:24px 0 6px}</style>
+</head>
+<body>
+<main id="app"></main>
+<script type="module">
+// Developer page: one example of every question type at every level. Open /tools/gallery.html?grade=1
+import { allTemplates, createQuestion } from '../js/content/index.js';
+import { questionCard } from '../js/ui/question.js';
+const params = new URLSearchParams(location.search);
+const grade = Number(params.get('grade') || 2), seed = Number(params.get('seed') || 7), only = params.get('only');
+let html = `<h1>Gallery · grade ${grade} · seed ${seed}</h1>`;
+for (const t of allTemplates()) {
+  if (only && !t.id.startsWith(only)) continue;
+  for (const p of t.levels[grade] || []) {
+    const q = createQuestion(t.id, seed, grade, p);
+    html += `<div class="meta">${q.id} · answer ${'ABCDE'[q.answer]}</div>` + questionCard(q, { choice: q.answer, wrong: [], tries: 1, ok: true, done: true, hints: 0 }, 'explain');
+  }
+}
+document.getElementById('app').innerHTML = html;
+</script>
+</body>
+</html>
